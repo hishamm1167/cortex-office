@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0d10">
 <title>شركة كورتكس — مكتب التسكات</title>
-<meta name="description" content="مكتب أيزومترك فيه أربعة موظفين ومدير عام: اكتب التسك وبيتوزّع على موظف، وافتح أي مكتب تشوف تسكاته.">
+<meta name="description" content="مكتب أيزومترك فيه أربعة موظفين ومدير عام: اكتب التسك وبيتوزّع على موظف، واضغط شغّل والموظف ينفّذه ويسجّل النتيجة.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
@@ -40,6 +40,48 @@ body {
     .hdr .intro { font-size: 12.5px; line-height: 1.9; margin-top: 11px; }
     .closing { font-size: 11.5px; }
 }
+
+/* ---------- gear + settings + run controls ---------- */
+.co-gear {
+    all: unset; cursor: pointer; flex: 0 0 auto; width: 30px; height: 30px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid #3a4150; border-radius: 9px; color: #cfd6df; font-size: 14px;
+    background: #151920;
+}
+.co-gear:hover { border-color: #4d5665; color: #fff; }
+
+.co-modal {
+    position: fixed; inset: 0; z-index: 60; padding: 16px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(8, 10, 13, .66);
+    font-family: "Noto Kufi Arabic", "Segoe UI", system-ui, sans-serif;
+}
+.co-modal[hidden] { display: none; }
+.co-modal-box {
+    width: min(440px, 100%); max-height: 90vh; overflow: auto;
+    background: #111419; color: #eef1f5;
+    border: 1px solid #2b323d; border-radius: 16px; padding: 16px 16px 14px;
+    box-shadow: 0 30px 70px -30px #000;
+}
+.co-modal-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.co-modal-h b { font-size: 14px; }
+.co-fld { display: block; margin-bottom: 11px; }
+.co-fld > span { display: block; font-size: 11px; color: #9aa4b2; margin-bottom: 5px; }
+.co-fld input, .co-fld select {
+    width: 100%; height: 38px; padding: 0 10px; border-radius: 9px;
+    background: #0d1015; border: 1px solid #2e3540; color: #eef1f5;
+    font-family: inherit; font-size: 12.5px;
+}
+.co-fld select { height: 40px; }
+.co-modal-row { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 4px; }
+.co-modal-row button {
+    all: unset; cursor: pointer; height: 36px; padding: 0 14px; border-radius: 9px;
+    font-family: inherit; font-size: 12px; font-weight: 700; text-align: center;
+}
+.co-primary { background: linear-gradient(180deg, #e5b04a, #c8942f); color: #241a06; }
+.co-ghost { border: 1px solid #3a4150; color: #cfd6df; }
+.co-ghost:hover { border-color: #4d5665; }
+.co-modal-line { margin: 10px 0 0; font-size: 11px; line-height: 1.8; color: #9aa4b2; }
 
 
 
@@ -221,14 +263,30 @@ body {
     .co-save { margin-inline-start: 0; width: 100%; }
 }
 
+/* ---------- تنفيذ الموظف من المتصفح ---------- */
+.co-run {
+    all: unset; cursor: pointer; flex: 0 0 auto; font-size: 9.5px; font-weight: 700;
+    color: #241a06; background: linear-gradient(180deg, #e5b04a, #c8942f);
+    border-radius: 999px; padding: 3px 10px;
+}
+.co-run[disabled] { opacity: .65; cursor: default; }
+.co-tasks li.co-busy { border-color: #4a3b1e; }
+.co-tasks li { flex-wrap: wrap; }
+.co-trow { display: flex; align-items: center; gap: 8px; width: 100%; }
+.co-note {
+    display: block; width: 100%; margin: 2px 0 0 12px;
+    font-size: 10.5px; line-height: 1.7; color: #9aa4b2;
+    white-space: pre-wrap; max-height: 4.6em; overflow: hidden;
+}
+
 </style>
 </head>
 <body>
 <div class="page">
     <header class="hdr">
         <h1>شركة كورتكس</h1>
-        <p class="fact" id="fact">7 تسك مفتوح</p>
-        <p class="intro">مكتب الشركة: أربع موظفين كل واحد على مكتبه والمدير العام قصادهم. اضغط على أي مكتب تفتح تسكاته، واكتب أي تسك جديد في شريط المدير وهو بيتوزّع ويتحفظ.</p>
+        <p class="fact" id="fact">5 تسك مفتوح</p>
+        <p class="intro">مكتب الشركة: أربع موظفين كل واحد على مكتبه والمدير العام قصادهم. اضغط على أي مكتب تفتح تسكاته، اكتب أي تسك جديد في شريط المدير، واضغط «شغّل» جنب أي تسك والموظف ينفّذه ويسجّل النتيجة.</p>
     </header>
 
     <div class="co-screen">
@@ -238,7 +296,8 @@ body {
                 <h2>شركة كورتكس</h2>
                 <p>مكتب الشركة · 4 موظفين + المدير العام · اضغط على أي مكتب يفتح تسكاته</p>
             </div>
-            <span class="co-tag" id="tag">7 تسك مفتوح</span>
+            <span class="co-tag" id="tag">5 تسك مفتوح</span>
+            <button type="button" id="gear" class="co-gear" aria-label="إعدادات التنفيذ" aria-expanded="false">⚙</button>
         </div>
 
         <div class="co-gm">
@@ -270,8 +329,41 @@ body {
         </div>
     </div>
 
-    <p class="closing">التسكات بتتحفظ على الجهاز ده وبتفضل موجودة بعد ما تقفل الصفحة وتفتحها تاني. مفيش تنفيذ تلقائي للموظفين — ده الجزء اللي محتاج سيرفر بعدين.</p>
+    <p class="closing">التسكات بتتحفظ على الجهاز ده. زر ⚙ فوق بيخليك تحط مزود الخدمة ومفتاح الـAPI (بيتخزن على جهازك بس)، وبعدها «شغّل» جنب أي تسك بيبعت المهمة للموديل ويسجّل النتيجة في التسك. مفيش سيرفر في النص.</p>
 </div>
+
+<div class="co-modal" id="settings" hidden>
+    <div class="co-modal-box" role="dialog" aria-label="إعدادات التنفيذ">
+        <div class="co-modal-h">
+            <b>إعدادات التنفيذ</b>
+            <button type="button" id="s-close" class="co-x" aria-label="اقفل">✕</button>
+        </div>
+        <label class="co-fld">
+            <span>مزود الخدمة</span>
+            <select id="s-provider">
+                <option value="openrouter">OpenRouter</option>
+                <option value="groq">Groq</option>
+                <option value="gemini">Gemini</option>
+            </select>
+        </label>
+        <label class="co-fld">
+            <span>مفتاح API</span>
+            <input id="s-key" type="password" autocomplete="off" spellcheck="false" placeholder="المفتاح بتاع المزود">
+        </label>
+        <label class="co-fld">
+            <span>الموديل</span>
+            <input id="s-model" list="models-list" spellcheck="false" placeholder="اسم الموديل">
+            <datalist id="models-list"></datalist>
+        </label>
+        <div class="co-modal-row">
+            <button type="button" id="s-models" class="co-ghost">جيب الموديلات</button>
+            <button type="button" id="s-save" class="co-primary">حفظ</button>
+            <button type="button" id="s-clear" class="co-ghost">امسح المفتاح</button>
+        </div>
+        <p class="co-modal-line" id="s-line"></p>
+    </div>
+</div>
+
 <script>
 window.ROOM_POINTS = {"sales": {"bubble": [21.511, 32.681], "desk": [17.74, 46.633]}, "support": {"bubble": [38.584, 48.256], "desk": [34.814, 62.208]}, "dev": {"bubble": [55.658, 63.83], "desk": [51.887, 77.783]}, "mkt": {"bubble": [72.731, 79.405], "desk": [68.961, 93.358]}};
 </script>
@@ -281,6 +373,7 @@ window.ROOM_POINTS = {"sales": {"bubble": [21.511, 32.681], "desk": [17.74, 46.6
     'use strict';
 
     var KEY = 'cortex.office.tasks.v1';
+    var CFG_KEY = 'cortex.office.llm.v1';
     var EMP = [
         { key: 'sales', name: 'طارق', role: 'مبيعات وتواصل مع الشركات', words: ['مبيعات', 'ايميل', 'إيميل', 'مصنع', 'مصانع', 'وكالة', 'وكالات', 'عميل', 'عملاء', 'عرض سعر', 'قايمة', 'قائمة', 'برودسبكت'] },
         { key: 'support', name: 'سلمى', role: 'دعم عملاء كورتكس', words: ['دعم', 'شهادة', 'رأي', 'سؤال', 'اسئلة', 'أسئلة', 'شكوى', 'مشترك', 'اشتراك'] },
@@ -298,13 +391,23 @@ window.ROOM_POINTS = {"sales": {"bubble": [21.511, 32.681], "desk": [17.74, 46.6
         { id: 's6', emp: 'mkt', title: 'نسخة الصفحة باسم الفريق مش باسمك', status: 'work', h: 12 },
         { id: 's7', emp: 'mkt', title: 'العرض 5 سلايدات', status: 'done', h: 60, note: 'خلص وفيه cortexhr.eg@proton.me.' }
     ];
+    var PROVIDERS = {
+        openrouter: { label: 'OpenRouter', model: 'openai/gpt-4o-mini' },
+        groq: { label: 'Groq', model: 'llama-3.3-70b-versatile' },
+        gemini: { label: 'Gemini', model: 'gemini-2.5-flash' }
+    };
 
     var tasks = load();
+    var cfg = loadCfg();
     var draft = '';
     var ownDraft = '';
     var line = '';
     var openKey = null;
     var saveOK = true;
+    var running = {};
+    var models = [];
+    var settingsOpen = false;
+    var settingsLine = '';
 
     function uid() {
         return 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -339,6 +442,31 @@ window.ROOM_POINTS = {"sales": {"bubble": [21.511, 32.681], "desk": [17.74, 46.6
         }
     }
 
+    function loadCfg() {
+        var base = { provider: 'openrouter', model: PROVIDERS.openrouter.model, key: '' };
+        try {
+            var raw = window.localStorage.getItem(CFG_KEY);
+            if (raw) {
+                var v = JSON.parse(raw);
+                if (v && typeof v === 'object') {
+                    base.provider = PROVIDERS[v.provider] ? v.provider : 'openrouter';
+                    base.model = typeof v.model === 'string' && v.model ? v.model : PROVIDERS[base.provider].model;
+                    base.key = typeof v.key === 'string' ? v.key : '';
+                }
+            }
+        } catch (e) { /* ignore */ }
+        return base;
+    }
+
+    function saveCfg() {
+        try {
+            window.localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+            return true;
+        } catch (e) {
+            return false;
+        }
+    }
+
     function write(next) {
         tasks = next;
         save(tasks);
@@ -348,6 +476,11 @@ window.ROOM_POINTS = {"sales": {"bubble": [21.511, 32.681], "desk": [17.74, 46.6
     function empOf(key) {
         for (var i = 0; i < EMP.length; i++) { if (EMP[i].key === key) { return EMP[i]; } }
         return EMP[0];
+    }
+
+    function taskOf(id) {
+        for (var i = 0; i < tasks.length; i++) { if (tasks[i].id === id) { return tasks[i]; } }
+        return null;
     }
 
     function byEmp(key) {
@@ -397,6 +530,14 @@ window.ROOM_POINTS = {"sales": {"bubble": [21.511, 32.681], "desk": [17.74, 46.6
         return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
+    function scrub(msg) {
+        var out = String(msg || 'خطأ غير معروف');
+        if (cfg.key && cfg.key.length > 6) {
+            out = out.split(cfg.key).join('***');
+        }
+        return out.replace(/key=[^&\s]+/gi, 'key=***').slice(0, 400);
+    }
+
     function addTask(empKey, title) {
         var clean = String(title).trim();
         if (!clean) { return false; }
@@ -424,15 +565,159 @@ window.ROOM_POINTS = {"sales": {"bubble": [21.511, 32.681], "desk": [17.74, 46.6
         }));
     }
 
+    function setTask(id, patch) {
+        write(tasks.map(function (t) {
+            if (t.id !== id) { return t; }
+            var copy = { id: t.id, emp: t.emp, title: t.title, status: t.status, at: t.at };
+            if (t.note) { copy.note = t.note; }
+            Object.keys(patch).forEach(function (k) { copy[k] = patch[k]; });
+            return copy;
+        }));
+    }
+
+    /* ---------- تنفيذ الموظف: نداء الموديل من المتصفح ---------- */
+
+    function systemPrompt(emp) {
+        return 'انت ' + emp.name + '، ' + emp.role + ' في شركة كورتكس، شركة برمجيات موارد بشرية بيديرها هشام محمد.\n' +
+            'سياق الشركة: المنتج الأساسي Cortex لإدارة الحضور والرواتب، فيه شركتين بيستخدموه، وفيه شغل سيلز على مصانع وشركات (20 إيميل اتبعتوا وصفر ردود)، وفيه بوت واتساب لمتجر سوقي.\n' +
+            'لما توصلك مهمة: نفّذها فعليًا وطلّع نتيجة جاهزة للاستخدام (نص، خطة، مسودة رسالة، قايمة خطوات).\n' +
+            'اكتب بالعربي المصري المبسط. ابدأ بالنتيجة نفسها من غير مقدمة، وخليك في حدود 8 سطور.';
+    }
+
+    function userPrompt(task) {
+        return 'المهمة: ' + task.title + '\n\nنفّذها وطلّع النتيجة النهائية اللي هشام يقدر يستخدمها على طول.';
+    }
+
+    function endpoint(provider, model) {
+        if (provider === 'gemini') {
+            return 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(cfg.key);
+        }
+        if (provider === 'groq') { return 'https://api.groq.com/openai/v1/chat/completions'; }
+        return 'https://openrouter.ai/api/v1/chat/completions';
+    }
+
+    function bodyFor(provider, model, sys, usr) {
+        if (provider === 'gemini') {
+            return {
+                systemInstruction: { parts: [{ text: sys }] },
+                contents: [{ role: 'user', parts: [{ text: usr }] }],
+                generationConfig: { maxOutputTokens: 900, temperature: 0.6 }
+            };
+        }
+        return {
+            model: model,
+            messages: [{ role: 'system', content: sys }, { role: 'user', content: usr }],
+            max_tokens: 900,
+            temperature: 0.6
+        };
+    }
+
+    function headersFor(provider) {
+        var h = { 'Content-Type': 'application/json' };
+        if (provider !== 'gemini') { h.Authorization = 'Bearer ' + cfg.key; }
+        return h;
+    }
+
+    function pickText(provider, data) {
+        if (provider === 'gemini') {
+            var c = data && data.candidates && data.candidates[0];
+            var parts = c && c.content && c.content.parts;
+            if (parts && parts.length) {
+                return parts.map(function (p) { return p.text || ''; }).join('').trim();
+            }
+            return '';
+        }
+        var ch = data && data.choices && data.choices[0];
+        return ch && ch.message && ch.message.content ? String(ch.message.content).trim() : '';
+    }
+
+    function runTask(id) {
+        var task = taskOf(id);
+        if (!task || running[id]) { return; }
+        if (!cfg.key) {
+            settingsOpen = true;
+            settingsLine = 'محتاج مفتاح API الأول — حطه هنا وبعدها اضغط شغّل تاني.';
+            render();
+            return;
+        }
+        var emp = empOf(task.emp);
+        running[id] = true;
+        setTask(id, { status: 'work', note: 'بيشتغل دلوقتي…' });
+
+        var provider = cfg.provider;
+        var model = cfg.model || PROVIDERS[provider].model;
+        var url = endpoint(provider, model);
+
+        fetch(url, {
+            method: 'POST',
+            headers: headersFor(provider),
+            body: JSON.stringify(bodyFor(provider, model, systemPrompt(emp), userPrompt(task)))
+        }).then(function (res) {
+            return res.text().then(function (txt) {
+                if (!res.ok) {
+                    throw new Error('HTTP ' + res.status + ' — ' + txt.slice(0, 200));
+                }
+                return JSON.parse(txt);
+            });
+        }).then(function (data) {
+            var out = pickText(provider, data);
+            delete running[id];
+            if (!out) {
+                setTask(id, { status: 'wait', note: 'الموديل رجع رد فاضي. جرب تاني أو غيّر الموديل.' });
+                return;
+            }
+            setTask(id, { status: 'done', note: out, at: Date.now() });
+            line = emp.name + ' خلّص: ' + task.title.slice(0, 40);
+        }).catch(function (err) {
+            delete running[id];
+            setTask(id, { status: 'wait', note: 'التنفيذ وقف: ' + scrub(err && err.message ? err.message : err) });
+        }).then(function () {
+            render();
+        });
+    }
+
+    function fetchModels() {
+        var provider = cfg.provider;
+        var url = provider === 'gemini'
+            ? 'https://generativelanguage.googleapis.com/v1beta/models?key=' + encodeURIComponent(cfg.key)
+            : provider === 'groq'
+                ? 'https://api.groq.com/openai/v1/models'
+                : 'https://openrouter.ai/api/v1/models';
+        var opts = { headers: headersFor(provider) };
+        if (provider === 'gemini') { opts = {}; }
+        settingsLine = 'بجيب الموديلات…';
+        render();
+        fetch(url, opts).then(function (r) {
+            if (!r.ok) { throw new Error('HTTP ' + r.status); }
+            return r.json();
+        }).then(function (d) {
+            var list = [];
+            if (provider === 'gemini') {
+                list = (d.models || []).filter(function (m) {
+                    return (m.supportedGenerationMethods || []).indexOf('generateContent') >= 0;
+                }).map(function (m) { return String(m.name || '').replace(/^models\//, ''); });
+            } else {
+                list = (d.data || []).map(function (m) { return m.id; });
+            }
+            list = list.filter(Boolean).sort();
+            models = list.slice(0, 400);
+            settingsLine = list.length ? 'لقيت ' + list.length + ' موديل — اختار من القايمة.' : 'مفيش موديلات ظاهرة للمفتاح ده.';
+            render();
+        }).catch(function (e) {
+            settingsLine = 'مش عارف أجيب الموديلات: ' + scrub(e && e.message ? e.message : e);
+            render();
+        });
+    }
+
     var room = document.getElementById('room');
     var panelWrap = document.getElementById('panelwrap');
+    var settingsWrap = document.getElementById('settingswrap');
 
     function render() {
         document.getElementById('tag').textContent = openCount() + ' تسك مفتوح';
         document.getElementById('fact').textContent = openCount() + ' تسك مفتوح';
         document.getElementById('gmline').textContent = line || 'اكتب التسك ووزّعه، وهو بيتوزّع على الموظف المناسب';
 
-        // bubbles + desk hit areas
         var old = room.querySelectorAll('.co-bub, .co-hit');
         for (var i = 0; i < old.length; i++) { old[i].parentNode.removeChild(old[i]); }
         EMP.forEach(function (e) {
@@ -459,8 +744,8 @@ window.ROOM_POINTS = {"sales": {"bubble": [21.511, 32.681], "desk": [17.74, 46.6
         });
 
         renderPanel();
+        renderSettings();
 
-        // mobile list
         var ml = document.getElementById('mlist');
         ml.innerHTML = EMP.map(function (e) {
             var b = bubbleOf(byEmp(e.key));
@@ -469,9 +754,9 @@ window.ROOM_POINTS = {"sales": {"bubble": [21.511, 32.681], "desk": [17.74, 46.6
                 '<i>' + esc(open ? open.title : e.role) + '</i><em>' + esc(b.label) + '</em></li>';
         }).join('');
 
-        document.getElementById('saveline').textContent = saveOK
-            ? 'التسكات بتتحفظ على الجهاز ده.'
-            : 'الحفظ مش شغال في المتصفح ده — التغييرات بتفضل في الصفحة بس.';
+        var saveLine = saveOK ? 'التسكات بتتحفظ على الجهاز ده.' : 'الحفظ مش شغال في المتصفح ده — التغييرات بتفضل في الصفحة بس.';
+        saveLine += cfg.key ? ' · الموظفين بيشتغلوا بـ' + PROVIDERS[cfg.provider].label : ' · مفيش مفتاح API لسه (زر ⚙ فوق)';
+        document.getElementById('saveline').textContent = saveLine;
     }
 
     function renderPanel() {
@@ -480,7 +765,8 @@ window.ROOM_POINTS = {"sales": {"bubble": [21.511, 32.681], "desk": [17.74, 46.6
         var me = empOf(openKey);
         var list = byEmp(me.key);
         var openTasks = list.filter(function (t) { return t.status !== 'done'; });
-        var lastDone = list.filter(function (t) { return t.status === 'done'; })[0];
+        var lastNoted = list.filter(function (t) { return t.note; })[0];
+        var lastDone = lastNoted || list.filter(function (t) { return t.status === 'done'; })[0];
         var currentTask = openTasks.filter(function (t) { return t.status === 'work'; })[0] || openTasks[0];
         var b = bubbleOf(list);
 
@@ -493,10 +779,15 @@ window.ROOM_POINTS = {"sales": {"bubble": [21.511, 32.681], "desk": [17.74, 46.6
         panel.className = 'co-panel';
 
         var rows = list.map(function (t) {
-            return '<li class="co-' + t.status + '"><span class="co-dt"></span>' +
+            var busy = !!running[t.id];
+            var note = t.note ? '<span class="co-note">' + esc(t.note) + '</span>' : '';
+            return '<li class="co-' + t.status + (busy ? ' co-busy' : '') + '">' +
+                '<div class="co-trow"><span class="co-dt"></span>' +
                 '<span class="co-tx">' + esc(t.title) + '</span>' +
+                '<button type="button" class="co-run" data-run="' + esc(t.id) + '"' + (busy ? ' disabled' : '') + '>' +
+                (busy ? 'بيشتغل…' : 'شغّل') + '</button>' +
                 '<button type="button" class="co-tag" data-id="' + esc(t.id) + '" title="دوس لتغيير الحالة">' +
-                esc(LABEL[t.status] || t.status) + '</button></li>';
+                esc(LABEL[t.status] || t.status) + '</button></div>' + note + '</li>';
         }).join('');
 
         panel.innerHTML =
@@ -508,11 +799,11 @@ window.ROOM_POINTS = {"sales": {"bubble": [21.511, 32.681], "desk": [17.74, 46.6
             '</div>' +
             '<div class="co-psec"><span class="co-lbl">المهمة الحالية</span>' +
                 '<p class="co-cur">' + esc(currentTask ? currentTask.title : 'مفيش تسك مفتوح دلوقتي.') + '</p></div>' +
-            '<div class="co-psec"><span class="co-lbl">تسكات الموظف (' + list.length + ')</span>' +
+            '<div class="co-psec"><span class="co-lbl">تسكات الموظف (' + list.length + ') — دوس «شغّل» والموظف ينفّذها</span>' +
                 '<ul class="co-tasks">' + (rows || '<li class="co-empty">لسه مفيش تسكات.</li>') + '</ul></div>' +
-            '<div class="co-psec"><span class="co-lbl">آخر نتيجة</span>' +
+            '<div class="co-psec"><span class="co-lbl">آخر نتيجة' + (lastDone ? ' — ' + esc(lastDone.title.slice(0, 34)) : '') + '</span>' +
                 '<p class="co-res">' + esc(lastDone ? (lastDone.note || 'خلص التسك.') : 'لسه مفيش نتيجة متسجلة.') + '</p>' +
-                (lastDone ? '<span class="co-when">آخر تحديث ' + esc(when(lastDone.at)) + '</span>' : '') + '</div>' +
+                (lastDone ? '<span class="co-when">' + esc(LABEL[lastDone.status] || '') + ' · ' + esc(when(lastDone.at)) + '</span>' : '') + '</div>' +
             '<div class="co-pfoot">' +
                 '<div class="co-inp"><span aria-hidden="true">✎</span>' +
                 '<input id="ownin" value="' + esc(ownDraft) + '" placeholder="كلّفه بتسك…" aria-label="تسك جديد لـ ' + esc(me.name) + '"></div>' +
@@ -525,12 +816,29 @@ window.ROOM_POINTS = {"sales": {"bubble": [21.511, 32.681], "desk": [17.74, 46.6
         Array.prototype.forEach.call(panel.querySelectorAll('.co-tag'), function (btn) {
             btn.addEventListener('click', function () { cycle(btn.getAttribute('data-id')); });
         });
+        Array.prototype.forEach.call(panel.querySelectorAll('.co-run'), function (btn) {
+            btn.addEventListener('click', function () { runTask(btn.getAttribute('data-run')); });
+        });
         var own = panel.querySelector('#ownin');
         own.addEventListener('input', function () { ownDraft = own.value; });
         own.addEventListener('keydown', function (ev) {
             if (ev.key === 'Enter') { ev.preventDefault(); commitOwn(); }
         });
         panel.querySelector('#ownbtn').addEventListener('click', commitOwn);
+    }
+
+    function renderSettings() {
+        var dlg = document.getElementById('settings');
+        dlg.hidden = !settingsOpen;
+        document.getElementById('gear').setAttribute('aria-expanded', settingsOpen ? 'true' : 'false');
+        if (!settingsOpen) { return; }
+        document.getElementById('s-provider').value = cfg.provider;
+        document.getElementById('s-model').value = cfg.model;
+        document.getElementById('s-key').value = cfg.key;
+        document.getElementById('s-line').textContent = settingsLine ||
+            'المفتاح بيتخزن على الجهاز ده بس (localStorage) ومش بيتبعت لأي حتة غير مزود الخدمة نفسه.';
+        var dl = document.getElementById('models-list');
+        dl.innerHTML = models.map(function (m) { return '<option value="' + esc(m) + '"></option>'; }).join('');
     }
 
     function commitOwn() {
@@ -564,9 +872,48 @@ window.ROOM_POINTS = {"sales": {"bubble": [21.511, 32.681], "desk": [17.74, 46.6
     });
     document.getElementById('gmbtn').addEventListener('click', distribute);
 
+    document.getElementById('gear').addEventListener('click', function () {
+        settingsOpen = !settingsOpen;
+        settingsLine = '';
+        render();
+    });
+    document.getElementById('s-close').addEventListener('click', function () {
+        settingsOpen = false;
+        render();
+    });
+    document.getElementById('s-provider').addEventListener('change', function (e) {
+        cfg.provider = PROVIDERS[e.target.value] ? e.target.value : 'openrouter';
+        cfg.model = PROVIDERS[cfg.provider].model;
+        models = [];
+        settingsLine = '';
+        saveCfg();
+        render();
+    });
+    document.getElementById('s-model').addEventListener('input', function (e) {
+        cfg.model = e.target.value.trim();
+        saveCfg();
+    });
+    document.getElementById('s-key').addEventListener('input', function (e) {
+        cfg.key = e.target.value.trim();
+        saveCfg();
+    });
+    document.getElementById('s-save').addEventListener('click', function () {
+        saveCfg();
+        settingsLine = cfg.key ? 'اتحفظ. جرب «شغّل» على أي تسك.' : 'مفيش مفتاح — التنفيذ مش هيشتغل.';
+        render();
+    });
+    document.getElementById('s-clear').addEventListener('click', function () {
+        cfg.key = '';
+        saveCfg();
+        models = [];
+        settingsLine = 'المفتاح اتمسح من الجهاز.';
+        render();
+    });
+    document.getElementById('s-models').addEventListener('click', fetchModels);
+
     render();
 })();
 
 </script>
 </body>
-           </html>
+</html>
