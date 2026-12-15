@@ -227,6 +227,11 @@ body {
     border: 1px solid var(--co-line); border-radius: 999px; padding: 2px 8px; white-space: nowrap;
 }
 .co-tag:hover { color: var(--co-ink); border-color: #4a5361; }
+.co-del {
+    all: unset; cursor: pointer; font-size: 10px; line-height: 1; color: #5d6674;
+    padding: 3px 5px; border-radius: 6px;
+}
+.co-del:hover { color: #ff6b6b; background: #2a1a1d; }
 .co-pfoot { margin-top: auto; padding-top: 12px; border-top: 1px solid #1e232a; display: flex; gap: 8px; }
 .co-pfoot .co-inp { height: 40px; border-radius: 10px; }
 .co-pfoot button { height: 40px; padding: 0 18px; }
@@ -691,6 +696,13 @@ window.ROOM_POINTS = {"sales": {"bubble": [21.511, 32.681], "desk": [17.74, 46.6
         setTask(id, { cost: isFinite(n) && n > 0 ? n : undefined });
     }
 
+    function removeTask(id) {
+        var t = taskOf(id);
+        if (!t) { return; }
+        if (!window.confirm('أشيل التسك ده نهائي؟')) { return; }
+        write(tasks.filter(function (x) { return x.id !== id; }));
+    }
+
     function when(ts) {
         var mins = Math.round((Date.now() - ts) / 60000);
         if (mins < 1) { return 'دلوقتي'; }
@@ -956,7 +968,8 @@ window.ROOM_POINTS = {"sales": {"bubble": [21.511, 32.681], "desk": [17.74, 46.6
                 '<button type="button" class="co-run" data-run="' + esc(t.id) + '"' + (busy ? ' disabled' : '') + '>' +
                 (busy ? 'بيشتغل…' : 'شغّل') + '</button>' +
                 '<button type="button" class="co-tag" data-id="' + esc(t.id) + '" title="دوس لتغيير الحالة">' +
-                esc(LABEL[t.status] || t.status) + '</button></div>' + outc + note + '</li>';
+                esc(LABEL[t.status] || t.status) + '</button>' +
+                '<button type="button" class="co-del" data-del="' + esc(t.id) + '" title="شيل التسك" aria-label="شيل التسك">✕</button></div>' + outc + note + '</li>';
         }).join('');
 
         panel.innerHTML =
@@ -987,6 +1000,9 @@ window.ROOM_POINTS = {"sales": {"bubble": [21.511, 32.681], "desk": [17.74, 46.6
         });
         Array.prototype.forEach.call(panel.querySelectorAll('.co-run'), function (btn) {
             btn.addEventListener('click', function () { runTask(btn.getAttribute('data-run')); });
+        });
+        Array.prototype.forEach.call(panel.querySelectorAll('.co-del'), function (btn) {
+            btn.addEventListener('click', function () { removeTask(btn.getAttribute('data-del')); });
         });
         Array.prototype.forEach.call(panel.querySelectorAll('.co-oc'), function (btn) {
             btn.addEventListener('click', function () { setOutcome(btn.getAttribute('data-id'), btn.getAttribute('data-oc')); });
