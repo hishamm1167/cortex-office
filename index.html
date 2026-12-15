@@ -232,6 +232,56 @@ body {
     padding: 3px 5px; border-radius: 6px;
 }
 .co-del:hover { color: #ff6b6b; background: #2a1a1d; }
+
+/* ---------- المدير اللي بيشتغل لوحده ---------- */
+.co-auto {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    margin-top: 10px; padding-top: 10px; border-top: 1px solid #1e232a;
+}
+.co-auto-btn {
+    all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+    font-size: 11px; font-weight: 600; color: var(--co-ink2);
+    border: 1px solid var(--co-line); background: #151920; border-radius: 999px;
+    padding: 6px 12px; white-space: nowrap;
+}
+.co-auto-btn i {
+    width: 8px; height: 8px; border-radius: 999px; background: #4a5361; display: inline-block;
+}
+.co-auto-btn:hover { color: var(--co-ink); border-color: #4a5361; }
+.co-auto-btn.co-auto-on {
+    color: #f3d69a; border-color: #6b5426; background: #1d1710;
+}
+.co-auto-btn.co-auto-on i { background: #4ade80; box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.18); }
+.co-auto-cap {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; color: var(--co-ink3);
+}
+.co-auto-cap input {
+    width: 48px; height: 26px; text-align: center; font-size: 11px; color: var(--co-ink);
+    background: #151920; border: 1px solid var(--co-line); border-radius: 8px;
+    font-family: inherit;
+}
+.co-auto-line { font-size: 10.5px; color: var(--co-ink3); margin-inline-start: auto; }
+
+.co-decide {
+    margin-top: 10px; padding: 11px 12px; border-radius: 12px;
+    background: #16120c; border: 1px solid #3d2f16;
+}
+.co-decide .co-board-h b { color: #f3d69a; }
+.co-decide-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.co-decide-list li {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    background: #151920; border: 1px solid #2a2418; border-radius: 9px; padding: 8px 10px;
+    font-size: 11.5px;
+}
+.co-dtx { flex: 1 1 160px; min-width: 0; color: #dfe4ea; }
+.co-asgs { display: inline-flex; gap: 5px; flex-wrap: wrap; }
+.co-asg {
+    all: unset; cursor: pointer; font-size: 10px; color: var(--co-ink2);
+    border: 1px solid var(--co-line); border-radius: 999px; padding: 3px 9px;
+}
+.co-asg:hover { color: #f3d69a; border-color: #6b5426; }
+.co-asg-x { color: #5d6674; padding: 3px 6px; }
+.co-asg-x:hover { color: #ff6b6b; border-color: #5a2a2a; }
 .co-pfoot { margin-top: auto; padding-top: 12px; border-top: 1px solid #1e232a; display: flex; gap: 8px; }
 .co-pfoot .co-inp { height: 40px; border-radius: 10px; }
 .co-pfoot button { height: 40px; padding: 0 18px; }
@@ -338,7 +388,7 @@ body {
     <header class="hdr">
         <h1>شركة كورتكس</h1>
         <p class="fact" id="fact">5 تسك مفتوح</p>
-        <p class="intro">شركة بتجرب طريقتين: فريق مبيعات بينزل على الشركات، وفريق إعلانات سوشيال. اضغط على أي مكتب تفتح تسكاته، اكتب تسك في شريط المدير، اضغط «شغّل» والموظف ينفّذه، وسجّل ناتج كل محاولة (اتبعت / رد / ديل اتقفل / مفيش رد) وشوف مين الفريق الكسبان تحت.</p>
+        <p class="intro">شركة بتجرب طريقتين: فريق مبيعات بينزل على الشركات، وفريق إعلانات سوشيال. اضغط على أي مكتب تفتح تسكاته، اكتب تسك في شريط المدير، اضغط «شغّل» والموظف ينفّذه، أو خلّي المدير يوزّع وينفّذ لوحده من المفتاح اللي تحت شريط المدير، وسجّل ناتج كل محاولة (اتبعت / رد / ديل اتقفل / مفيش رد) وشوف مين الفريق الكسبان تحت.</p>
     </header>
 
     <div class="co-screen">
@@ -365,6 +415,13 @@ body {
                 </div>
                 <button type="button" id="gmbtn">وزّع</button>
             </div>
+            <div class="co-auto">
+                <button type="button" id="autobtn" class="co-auto-btn" aria-pressed="false"><i aria-hidden="true"></i><span>المدير يشتغل لوحده</span></button>
+                <label class="co-auto-cap">أقصى عدد في المرة
+                    <input id="autocap" type="number" min="1" max="10" step="1" inputmode="numeric" value="3" aria-label="أقصى عدد تسكات يشغلها المدير في المرة">
+                </label>
+                <span class="co-auto-line" id="autoline">واقف</span>
+            </div>
         </div>
 
         <div class="co-stage">
@@ -380,6 +437,14 @@ body {
                 <span id="board-lead"></span>
             </div>
             <div class="co-board-grid" id="board-grid"></div>
+        </div>
+
+        <div class="co-decide" id="decide" hidden>
+            <div class="co-board-h">
+                <b>محتاج قرار</b>
+                <span id="decide-lead"></span>
+            </div>
+            <ul class="co-decide-list" id="decide-list"></ul>
         </div>
 
         <ul class="co-mlist" id="mlist"></ul>
@@ -459,6 +524,8 @@ window.ROOM_POINTS = {"sales": {"bubble": [21.511, 32.681], "desk": [17.74, 46.6
     var gateMsg = '';
     var syncAt = '';
     var pushTimer = null;
+    var AUTOCFG = 'cortex.office.autorun.v1';
+    var auto = { on: false, cap: loadAutoCap(), done: 0, msg: 'واقف' };
 
     function uid() {
         return 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -494,10 +561,23 @@ window.ROOM_POINTS = {"sales": {"bubble": [21.511, 32.681], "desk": [17.74, 46.6
         }
     }
 
+    function loadAutoCap() {
+        try {
+            var v = parseInt(window.localStorage.getItem(AUTOCFG), 10);
+            if (isFinite(v) && v >= 1 && v <= 10) { return v; }
+        } catch (e) { /* ignore */ }
+        return 3;
+    }
+
+    function saveAutoCap(v) {
+        try { window.localStorage.setItem(AUTOCFG, String(v)); } catch (e) { /* ignore */ }
+    }
+
     function normalize(list) {
         if (!Array.isArray(list)) { return []; }
         return list.filter(function (t) { return t && t.title; }).map(function (t) {
-            var emp = t.emp && empOf(t.emp).key === t.emp ? t.emp : routeTo(t.title, list);
+            var decide = t.decide === true;
+            var emp = decide ? null : (t.emp && empOf(t.emp).key === t.emp ? t.emp : routeTo(t.title, list));
             return {
                 id: String(t.id || uid()),
                 emp: emp,
@@ -507,7 +587,8 @@ window.ROOM_POINTS = {"sales": {"bubble": [21.511, 32.681], "desk": [17.74, 46.6
                 note: typeof t.note === 'string' ? t.note : undefined,
                 via: typeof t.via === 'string' ? t.via : undefined,
                 outcome: typeof t.outcome === 'string' ? t.outcome : undefined,
-                cost: typeof t.cost === 'number' && isFinite(t.cost) ? t.cost : undefined
+                cost: typeof t.cost === 'number' && isFinite(t.cost) ? t.cost : undefined,
+                decide: decide ? true : undefined
             };
         });
     }
@@ -669,7 +750,7 @@ window.ROOM_POINTS = {"sales": {"bubble": [21.511, 32.681], "desk": [17.74, 46.6
     }
 
     function teamStats(teamKey) {
-        var list = tasks.filter(function (t) { return teamOf(t.emp) === teamKey; });
+        var list = tasks.filter(function (t) { return t.emp && teamOf(t.emp) === teamKey; });
         var attempts = list.filter(function (t) { return !!t.outcome; }).length;
         var replies = list.filter(function (t) { return t.outcome === 'replied' || t.outcome === 'deal'; }).length;
         var deals = list.filter(function (t) { return t.outcome === 'deal'; }).length;
@@ -703,6 +784,134 @@ window.ROOM_POINTS = {"sales": {"bubble": [21.511, 32.681], "desk": [17.74, 46.6
         write(tasks.filter(function (x) { return x.id !== id; }));
     }
 
+    /* ---------- المدير اللي بيشتغل لوحده ---------- */
+
+    function routeGuess(title) {
+        var t = String(title || '').toLowerCase();
+        var best = null;
+        var bestScore = 0;
+        EMP.forEach(function (e) {
+            var score = e.words.reduce(function (n, w) {
+                return t.indexOf(String(w).toLowerCase()) >= 0 ? n + 1 : n;
+            }, 0);
+            if (score > bestScore) { best = e.key; bestScore = score; }
+        });
+        return best ? { emp: best, ok: true } : { emp: null, ok: false };
+    }
+
+    function decideList() {
+        return tasks.filter(function (t) { return t.decide; });
+    }
+
+    function pendingCount() {
+        return tasks.filter(function (t) { return !t.decide && t.status === 'new'; }).length;
+    }
+
+    function assignTask(id, empKey) {
+        setTask(id, { emp: empKey, decide: undefined });
+        line = 'المدير وزّعها على ' + empOf(empKey).name;
+    }
+
+    function setAutoCap(v) {
+        var n = parseInt(String(v).replace(/[^0-9]/g, ''), 10);
+        if (!isFinite(n) || n < 1) { n = 1; }
+        if (n > 10) { n = 10; }
+        auto.cap = n;
+        saveAutoCap(n);
+        render();
+    }
+
+    function startAuto() {
+        if (auto.on) { return; }
+        if (!token) {
+            setSync('locked');
+            showGate('اكتب رمز الدخول الأول عشان المدير يشتغل لوحده.');
+            return;
+        }
+        auto.on = true;
+        auto.done = 0;
+        auto.msg = 'المدير بدأ';
+        render();
+        setTimeout(pumpAuto, 250);
+    }
+
+    function stopAuto(msg) {
+        auto.on = false;
+        auto.msg = msg || 'واقف';
+        render();
+    }
+
+    function toggleAuto() {
+        if (auto.on) { stopAuto('وقفت يدويًا'); } else { startAuto(); }
+    }
+
+    function pumpAuto() {
+        if (!auto.on) { return; }
+        if (auto.done >= auto.cap) { stopAuto('وصل لحد ' + auto.cap + ' تسكات في المرة'); return; }
+        var next = null;
+        for (var i = 0; i < tasks.length; i++) {
+            var t = tasks[i];
+            if (!t.decide && t.status === 'new' && !running[t.id]) { next = t; break; }
+        }
+        if (!next) { stopAuto('مفيش تسكات جديدة متبقية'); return; }
+        auto.done++;
+        auto.msg = 'المدير شغّل ' + auto.done + ' من ' + auto.cap;
+        render();
+        runTask(next.id, autoAfter);
+    }
+
+    function autoAfter(id) {
+        if (!auto.on) { return; }
+        var t = taskOf(id);
+        if (!t || t.status !== 'done') {
+            stopAuto('وقف عند: ' + (t ? String(t.title).slice(0, 24) + ' — ' + String(t.note || '').slice(0, 40) : 'تسك مش موجود'));
+            return;
+        }
+        auto.msg = 'المدير شغّل ' + auto.done + ' من ' + auto.cap;
+        setTimeout(pumpAuto, 900);
+    }
+
+    function renderAuto() {
+        var btn = document.getElementById('autobtn');
+        var cap = document.getElementById('autocap');
+        var lineEl = document.getElementById('autoline');
+        if (btn) {
+            btn.className = 'co-auto-btn' + (auto.on ? ' co-auto-on' : '');
+            btn.setAttribute('aria-pressed', auto.on ? 'true' : 'false');
+            var lbl = btn.querySelector('span');
+            if (lbl) { lbl.textContent = auto.on ? 'المدير شغال — دوس توقف' : 'المدير يشتغل لوحده'; }
+        }
+        if (cap && document.activeElement !== cap) { cap.value = String(auto.cap); }
+        if (lineEl) {
+            var msg = auto.on ? auto.msg : (auto.msg || 'واقف');
+            lineEl.textContent = msg + ' · مستني المدير: ' + pendingCount();
+        }
+    }
+
+    function renderDecide() {
+        var wrap = document.getElementById('decide');
+        var ul = document.getElementById('decide-list');
+        var lead = document.getElementById('decide-lead');
+        if (!wrap || !ul || !lead) { return; }
+        var list = decideList();
+        wrap.hidden = !list.length;
+        lead.textContent = list.length ? list.length + ' تسك مستني تعيينك' : '';
+        ul.innerHTML = list.map(function (t) {
+            var btns = EMP.map(function (e) {
+                return '<button type="button" class="co-asg" data-asg="' + esc(e.key) + '" data-id="' + esc(t.id) + '">' + esc(e.name) + '</button>';
+            }).join('');
+            return '<li><span class="co-dtx">' + esc(t.title) + '</span>' +
+                '<span class="co-asgs">' + btns +
+                '<button type="button" class="co-asg co-asg-x" data-del="' + esc(t.id) + '" title="شيل التسك">✕</button></span></li>';
+        }).join('');
+        Array.prototype.forEach.call(ul.querySelectorAll('.co-asg[data-asg]'), function (b) {
+            b.addEventListener('click', function () { assignTask(b.getAttribute('data-id'), b.getAttribute('data-asg')); });
+        });
+        Array.prototype.forEach.call(ul.querySelectorAll('.co-asg-x'), function (b) {
+            b.addEventListener('click', function () { removeTask(b.getAttribute('data-del')); });
+        });
+    }
+
     function when(ts) {
         var mins = Math.round((Date.now() - ts) / 60000);
         if (mins < 1) { return 'دلوقتي'; }
@@ -716,27 +925,33 @@ window.ROOM_POINTS = {"sales": {"bubble": [21.511, 32.681], "desk": [17.74, 46.6
         return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    function addTask(empKey, title) {
+    function addTask(empKey, title, decide) {
         var clean = String(title).trim();
         if (!clean) { return false; }
-        write([{ id: uid(), emp: empKey, title: clean, status: 'new', at: Date.now() }].concat(tasks));
-        line = 'اتسجل على ' + empOf(empKey).name + ' · جديد';
+        var rec = { id: uid(), emp: decide ? null : empKey, title: clean, status: 'new', at: Date.now() };
+        if (decide) { rec.decide = true; }
+        write([rec].concat(tasks));
+        line = decide
+            ? 'محتاج قرار: ' + clean.slice(0, 34)
+            : 'اتسجل على ' + empOf(empKey).name + ' · جديد';
         return true;
     }
 
     function distribute() {
         var clean = draft.trim();
         if (!clean) { line = 'اكتب التسك الأول.'; render(); return; }
-        addTask(routeTo(clean), clean);
+        var g = routeGuess(clean);
         draft = '';
+        if (g.ok) { addTask(g.emp, clean); } else { addTask(null, clean, true); }
         render();
+        if (auto.on) { setTimeout(pumpAuto, 400); }
     }
 
     function cycle(id) {
         write(tasks.map(function (t) {
             if (t.id !== id) { return t; }
             var nx = NEXT[t.status] || 'new';
-            var copy = { id: t.id, emp: t.emp, title: t.title, status: nx, at: t.at, note: t.note, via: t.via, outcome: t.outcome, cost: t.cost };
+            var copy = { id: t.id, emp: t.emp, title: t.title, status: nx, at: t.at, note: t.note, via: t.via, outcome: t.outcome, cost: t.cost, decide: t.decide };
             if (nx === 'done' && !copy.note) { copy.note = 'خلص'; }
             return copy;
         }));
@@ -745,7 +960,7 @@ window.ROOM_POINTS = {"sales": {"bubble": [21.511, 32.681], "desk": [17.74, 46.6
     function setTask(id, patch) {
         write(tasks.map(function (t) {
             if (t.id !== id) { return t; }
-            var copy = { id: t.id, emp: t.emp, title: t.title, status: t.status, at: t.at, note: t.note, via: t.via, outcome: t.outcome, cost: t.cost };
+            var copy = { id: t.id, emp: t.emp, title: t.title, status: t.status, at: t.at, note: t.note, via: t.via, outcome: t.outcome, cost: t.cost, decide: t.decide };
             Object.keys(patch).forEach(function (k) { copy[k] = patch[k]; });
             return copy;
         }));
@@ -753,7 +968,7 @@ window.ROOM_POINTS = {"sales": {"bubble": [21.511, 32.681], "desk": [17.74, 46.6
 
     /* ---------- التنفيذ على السيرفر ---------- */
 
-    function runTask(id) {
+    function runTask(id, done) {
         var task = taskOf(id);
         if (!task || running[id]) { return; }
         var emp = empOf(task.emp);
@@ -813,6 +1028,7 @@ window.ROOM_POINTS = {"sales": {"bubble": [21.511, 32.681], "desk": [17.74, 46.6
             setTask(id, { status: 'wait', note: 'التنفيذ وقف: ' + m });
         }).then(function () {
             render();
+            if (typeof done === 'function') { done(id); }
         });
     }
 
@@ -919,6 +1135,8 @@ window.ROOM_POINTS = {"sales": {"bubble": [21.511, 32.681], "desk": [17.74, 46.6
 
         renderPanel();
         renderBoard();
+        renderAuto();
+        renderDecide();
 
         var ml = document.getElementById('mlist');
         ml.innerHTML = EMP.map(function (e) {
@@ -1051,6 +1269,16 @@ window.ROOM_POINTS = {"sales": {"bubble": [21.511, 32.681], "desk": [17.74, 46.6
         if (ev.key === 'Enter') { ev.preventDefault(); distribute(); }
     });
     document.getElementById('gmbtn').addEventListener('click', distribute);
+
+    var autoBtn = document.getElementById('autobtn');
+    if (autoBtn) { autoBtn.addEventListener('click', toggleAuto); }
+    var autoCap = document.getElementById('autocap');
+    if (autoCap) {
+        autoCap.addEventListener('change', function () { setAutoCap(autoCap.value); });
+        autoCap.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Enter') { ev.preventDefault(); autoCap.blur(); }
+        });
+    }
 
     document.getElementById('gate-go').addEventListener('click', submitToken);
     document.getElementById('gate-input').addEventListener('keydown', function (ev) {
