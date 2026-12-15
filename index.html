@@ -241,6 +241,10 @@ body {
 
 @media (max-width: 759px) {
     .co-screen { padding: 11px 11px 10px; border-radius: 14px; }
+    .co-top { flex-wrap: wrap; row-gap: 6px; }
+    .co-tt { flex: 1 1 auto; min-width: 0; }
+    .co-tag { margin-inline-start: 0; }
+    .co-sync { margin-inline-start: auto; }
     .co-tt h2 { font-size: 14.5px; }
     .co-tt p { font-size: 10px; line-height: 1.4; }
     .co-gm { margin-top: 10px; padding: 9px 10px 10px; }
@@ -283,6 +287,45 @@ body {
     white-space: pre-wrap; max-height: 4.6em; overflow: hidden;
 }
 
+/* ---------- فرق + لوحة مقارنة ---------- */
+.co-board { margin-top: 12px; padding-top: 10px; border-top: 1px solid #1e232a; }
+.co-board-h { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.co-board-h b { font-size: 11.5px; color: #cfd6df; }
+.co-board-h span { font-size: 10.5px; color: var(--co-ink3); }
+.co-board-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.co-bcard { background: #151920; border: 1px solid #242a33; border-radius: 11px; padding: 9px 10px; }
+.co-bcard.co-sales { border-color: rgba(75, 159, 214, .35); }
+.co-bcard.co-ads { border-color: rgba(229, 176, 74, .35); }
+.co-bhead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.co-bhead b { font-size: 11.5px; color: var(--co-ink); }
+.co-bhead span { font-size: 9.5px; color: var(--co-ink3); }
+.co-bcard ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.co-bcard li { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--co-ink2); }
+.co-bcard li b { color: var(--co-ink); font-size: 11px; }
+
+.co-outrow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 6px 0 0 12px; width: 100%; }
+.co-oc {
+    all: unset; cursor: pointer; font-size: 9px; padding: 2px 7px; border-radius: 999px;
+    border: 1px solid #2b323d; color: var(--co-ink2); white-space: nowrap;
+}
+.co-oc:hover { color: var(--co-ink); border-color: #4a5361; }
+.co-oc-on {
+    color: #241a06; background: linear-gradient(180deg, #e5b04a, #c8942f);
+    border-color: transparent; font-weight: 700;
+}
+.co-costwrap { display: inline-flex; align-items: center; gap: 3px; margin-inline-start: auto; }
+.co-cost {
+    width: 58px; height: 22px; border-radius: 6px; border: 1px solid #2e3540;
+    background: #0d1015; color: var(--co-ink); font-size: 9.5px; padding: 0 6px; font-family: inherit;
+}
+.co-costwrap i { font-style: normal; font-size: 9px; color: var(--co-ink3); }
+@media (max-width: 759px) {
+    .co-board-grid { grid-template-columns: 1fr 1fr; gap: 6px; }
+    .co-bcard { padding: 8px; }
+    .co-bcard li { font-size: 9.5px; }
+    .co-board-h { font-size: 10px; }
+}
+
 </style>
 </head>
 <body>
@@ -290,7 +333,7 @@ body {
     <header class="hdr">
         <h1>شركة كورتكس</h1>
         <p class="fact" id="fact">5 تسك مفتوح</p>
-        <p class="intro">مكتب الشركة: أربع موظفين كل واحد على مكتبه والمدير العام قصادهم. اضغط على أي مكتب تفتح تسكاته، اكتب أي تسك جديد في شريط المدير، واضغط «شغّل» جنب أي تسك والموظف ينفّذه ويحط النتيجة في التسك.</p>
+        <p class="intro">شركة بتجرب طريقتين: فريق مبيعات بينزل على الشركات، وفريق إعلانات سوشيال. اضغط على أي مكتب تفتح تسكاته، اكتب تسك في شريط المدير، اضغط «شغّل» والموظف ينفّذه، وسجّل ناتج كل محاولة (اتبعت / رد / ديل اتقفل / مفيش رد) وشوف مين الفريق الكسبان تحت.</p>
     </header>
 
     <div class="co-screen">
@@ -326,6 +369,14 @@ body {
             <div id="panelwrap"></div>
         </div>
 
+        <div class="co-board" id="board">
+            <div class="co-board-h">
+                <b>مقارنة الفريقين</b>
+                <span id="board-lead"></span>
+            </div>
+            <div class="co-board-grid" id="board-grid"></div>
+        </div>
+
         <ul class="co-mlist" id="mlist"></ul>
 
         <div class="co-foot">
@@ -334,7 +385,7 @@ body {
         </div>
     </div>
 
-    <p class="closing">التسكات بتتحفظ على السيرفر وعلى جهازك كنسخة احتياطية، فبتفضل موجودة على أي جهاز تفتح منه. «شغّل» جنب أي تسك بيبعت المهمة للموظف على السيرفر وبيرجّع النتيجة الحقيقية في التسك. مفيش أي مفاتيح ولا إعدادات من عندك.</p>
+    <p class="closing">التسكات والنتايج بتتحفظ على السيرفر وعلى جهازك كنسخة احتياطية. «شغّل» بيبعت المهمة للموظف على السيرفر وبيرجّع النتيجة في التسك. مفيش أي قناة إرسال موصولة لسه: مفيش إيميلات ولا رسايل بتتبعت لأي حد، والناتج بيتسجل بإيدك من بانل الموظف.</p>
 </div>
 
 
@@ -362,11 +413,21 @@ window.ROOM_POINTS = {"sales": {"bubble": [21.511, 32.681], "desk": [17.74, 46.6
     var API = 'https://wabot-eci1.onrender.com';
     var TOKEN_KEY = 'cortex.office.token.v1';
     var CONTEXT = 'كورتكس شركة برمجيات موارد بشرية بيديرها هشام محمد: منتج Cortex لإدارة الحضور والرواتب، شركتين بيستخدموه، شغل سيلز على مصانع وشركات (20 إيميل اتبعتوا وصفر ردود)، وبوت واتساب لمتجر سوقي.';
+    var TEAMS = {
+        sales: { name: 'مبيعات', cls: 'sales' },
+        ads: { name: 'إعلانات', cls: 'ads' }
+    };
+    var OUTCOMES = [
+        { key: 'sent', label: 'اتبعت' },
+        { key: 'replied', label: 'رد' },
+        { key: 'deal', label: 'ديل اتقفل' },
+        { key: 'none', label: 'مفيش رد' }
+    ];
     var EMP = [
-        { key: 'sales', name: 'طارق', role: 'مبيعات وتواصل مع الشركات', words: ['مبيعات', 'ايميل', 'إيميل', 'مصنع', 'مصانع', 'وكالة', 'وكالات', 'عميل', 'عملاء', 'عرض سعر', 'قايمة', 'قائمة', 'برودسبكت'] },
-        { key: 'support', name: 'سلمى', role: 'دعم عملاء كورتكس', words: ['دعم', 'شهادة', 'رأي', 'سؤال', 'اسئلة', 'أسئلة', 'شكوى', 'مشترك', 'اشتراك'] },
-        { key: 'dev', name: 'كريم', role: 'مهام تقنية على كورتكس', words: ['كود', 'تقني', 'باگ', 'باج', 'خطأ', 'تطوير', 'برمجة', 'سيرفر', 'قاعدة بيانات', 'مساعد'] },
-        { key: 'mkt', name: 'هدى', role: 'تسويق كورتكس', words: ['تسويق', 'بوست', 'فيديو', 'صفحة', 'اعلان', 'إعلان', 'سلايد', 'عرض تقديمي', 'محتوى', 'لوجو'] }
+        { key: 'sales', team: 'sales', name: 'طارق', role: 'مبيعات وتواصل مع الشركات', words: ['مبيعات', 'ايميل', 'إيميل', 'مصنع', 'مصانع', 'وكالة', 'وكالات', 'عميل', 'عملاء', 'عرض سعر', 'قايمة', 'قائمة', 'برودسبكت', 'شركة', 'شركات', 'ديل'] },
+        { key: 'support', team: 'sales', name: 'سلمى', role: 'متابعة العروض والردود', words: ['دعم', 'متابعة', 'شهادة', 'رأي', 'سؤال', 'اسئلة', 'أسئلة', 'شكوى', 'مشترك', 'اشتراك', 'رد'] },
+        { key: 'dev', team: 'ads', name: 'كريم', role: 'محتوى وتصميم الإعلانات', words: ['كود', 'تقني', 'باگ', 'باج', 'خطأ', 'تطوير', 'برمجة', 'تصميم', 'صورة', 'صور', 'لاندنج'] },
+        { key: 'mkt', team: 'ads', name: 'هدى', role: 'إعلانات سوشيال ميديا', words: ['تسويق', 'بوست', 'بوستات', 'فيديو', 'صفحة', 'اعلان', 'إعلان', 'سلايد', 'عرض تقديمي', 'محتوى', 'لوجو', 'سوشيال', 'انستجرام', 'إنستجرام', 'فيسبوك', 'كامبين'] }
     ];
     var LABEL = { new: 'جديد', work: 'شغال', wait: 'مستني قرار', done: 'خلص' };
     var NEXT = { new: 'work', work: 'wait', wait: 'done', done: 'new' };
@@ -439,7 +500,9 @@ window.ROOM_POINTS = {"sales": {"bubble": [21.511, 32.681], "desk": [17.74, 46.6
                 status: LABEL[t.status] ? t.status : 'new',
                 at: Number(t.at) || Date.now(),
                 note: typeof t.note === 'string' ? t.note : undefined,
-                via: typeof t.via === 'string' ? t.via : undefined
+                via: typeof t.via === 'string' ? t.via : undefined,
+                outcome: typeof t.outcome === 'string' ? t.outcome : undefined,
+                cost: typeof t.cost === 'number' && isFinite(t.cost) ? t.cost : undefined
             };
         });
     }
@@ -595,6 +658,39 @@ window.ROOM_POINTS = {"sales": {"bubble": [21.511, 32.681], "desk": [17.74, 46.6
         return EMP.map(function (e) { return e.key; }).sort(function (a, b) { return load(a) - load(b); })[0];
     }
 
+    function teamOf(empKey) {
+        var e = empOf(empKey);
+        return e.team || 'sales';
+    }
+
+    function teamStats(teamKey) {
+        var list = tasks.filter(function (t) { return teamOf(t.emp) === teamKey; });
+        var attempts = list.filter(function (t) { return !!t.outcome; }).length;
+        var replies = list.filter(function (t) { return t.outcome === 'replied' || t.outcome === 'deal'; }).length;
+        var deals = list.filter(function (t) { return t.outcome === 'deal'; }).length;
+        var cost = list.reduce(function (n, t) { return n + (typeof t.cost === 'number' ? t.cost : 0); }, 0);
+        return {
+            people: EMP.filter(function (e) { return (e.team || 'sales') === teamKey; }).length,
+            tasks: list.length,
+            attempts: attempts,
+            replies: replies,
+            deals: deals,
+            conv: attempts ? Math.round((deals / attempts) * 100) : 0,
+            cost: cost
+        };
+    }
+
+    function setOutcome(id, key) {
+        var t = taskOf(id);
+        if (!t) { return; }
+        setTask(id, { outcome: t.outcome === key ? undefined : key });
+    }
+
+    function setCost(id, value) {
+        var n = parseFloat(String(value).replace(/[^0-9.]/g, ''));
+        setTask(id, { cost: isFinite(n) && n > 0 ? n : undefined });
+    }
+
     function when(ts) {
         var mins = Math.round((Date.now() - ts) / 60000);
         if (mins < 1) { return 'دلوقتي'; }
@@ -628,7 +724,7 @@ window.ROOM_POINTS = {"sales": {"bubble": [21.511, 32.681], "desk": [17.74, 46.6
         write(tasks.map(function (t) {
             if (t.id !== id) { return t; }
             var nx = NEXT[t.status] || 'new';
-            var copy = { id: t.id, emp: t.emp, title: t.title, status: nx, at: t.at, note: t.note, via: t.via };
+            var copy = { id: t.id, emp: t.emp, title: t.title, status: nx, at: t.at, note: t.note, via: t.via, outcome: t.outcome, cost: t.cost };
             if (nx === 'done' && !copy.note) { copy.note = 'خلص'; }
             return copy;
         }));
@@ -637,7 +733,7 @@ window.ROOM_POINTS = {"sales": {"bubble": [21.511, 32.681], "desk": [17.74, 46.6
     function setTask(id, patch) {
         write(tasks.map(function (t) {
             if (t.id !== id) { return t; }
-            var copy = { id: t.id, emp: t.emp, title: t.title, status: t.status, at: t.at, note: t.note, via: t.via };
+            var copy = { id: t.id, emp: t.emp, title: t.title, status: t.status, at: t.at, note: t.note, via: t.via, outcome: t.outcome, cost: t.cost };
             Object.keys(patch).forEach(function (k) { copy[k] = patch[k]; });
             return copy;
         }));
@@ -739,6 +835,45 @@ window.ROOM_POINTS = {"sales": {"bubble": [21.511, 32.681], "desk": [17.74, 46.6
         el.title = syncAt || '';
     }
 
+    function renderBoard() {
+        var grid = document.getElementById('board-grid');
+        if (!grid) { return; }
+        var keys = ['sales', 'ads'];
+        var st = { sales: teamStats('sales'), ads: teamStats('ads') };
+        grid.innerHTML = keys.map(function (k) {
+            var t = st[k];
+            var tm = TEAMS[k];
+            return '<div class="co-bcard co-' + tm.cls + '">' +
+                '<div class="co-bhead"><b>فريق ' + esc(tm.name) + '</b><span>' + t.people + ' موظفين</span></div>' +
+                '<ul>' +
+                '<li><span>محاولات</span><b>' + t.attempts + '</b></li>' +
+                '<li><span>ردود</span><b>' + t.replies + '</b></li>' +
+                '<li><span>ديلز</span><b>' + t.deals + '</b></li>' +
+                '<li><span>نسبة التحويل</span><b>' + t.conv + '%</b></li>' +
+                '<li><span>تكلفة</span><b>' + (typeof t.cost === 'number' ? t.cost.toLocaleString('en-US') + ' ج' : '—') + '</b></li>' +
+                '</ul></div>';
+        }).join('');
+
+        var lead = document.getElementById('board-lead');
+        if (lead) {
+            var a = st.sales;
+            var b = st.ads;
+            var txt = 'لسه مفيش نتايج مسجلة — سجّل ناتج كل تسك من بانل الموظف.';
+            if (a.attempts || b.attempts) {
+                if (a.deals !== b.deals) {
+                    txt = 'الفريق الكسبان: ' + (a.deals > b.deals ? 'مبيعات' : 'إعلانات') +
+                        ' — ' + Math.max(a.deals, b.deals) + ' ديل مقابل ' + Math.min(a.deals, b.deals);
+                } else if (a.replies !== b.replies) {
+                    txt = 'متعادلين في الديلز، وأكتر ردود: ' + (a.replies > b.replies ? 'مبيعات' : 'إعلانات') +
+                        ' — ' + Math.max(a.replies, b.replies) + ' رد مقابل ' + Math.min(a.replies, b.replies);
+                } else {
+                    txt = 'الفريقين متعادلين لحد دلوقتي — ' + a.attempts + ' محاولة مبيعات مقابل ' + b.attempts + ' محاولة إعلانات.';
+                }
+            }
+            lead.textContent = txt;
+        }
+    }
+
     function render() {
         document.getElementById('tag').textContent = openCount() + ' تسك مفتوح';
         document.getElementById('fact').textContent = openCount() + ' تسك مفتوح';
@@ -771,6 +906,7 @@ window.ROOM_POINTS = {"sales": {"bubble": [21.511, 32.681], "desk": [17.74, 46.6
         });
 
         renderPanel();
+        renderBoard();
 
         var ml = document.getElementById('mlist');
         ml.innerHTML = EMP.map(function (e) {
@@ -807,19 +943,26 @@ window.ROOM_POINTS = {"sales": {"bubble": [21.511, 32.681], "desk": [17.74, 46.6
         var rows = list.map(function (t) {
             var busy = !!running[t.id];
             var note = t.note ? '<span class="co-note">' + esc(t.note) + '</span>' : '';
+            var ocs = OUTCOMES.map(function (o) {
+                var on = t.outcome === o.key ? ' co-oc-on' : '';
+                return '<button type="button" class="co-oc' + on + '" data-oc="' + o.key + '" data-id="' + esc(t.id) + '">' + esc(o.label) + '</button>';
+            }).join('');
+            var outc = '<div class="co-outrow">' + ocs +
+                '<span class="co-costwrap"><input class="co-cost" data-cost="' + esc(t.id) + '" inputmode="numeric" value="' +
+                (typeof t.cost === 'number' ? t.cost : '') + '" placeholder="تكلفة" aria-label="تكلفة التسك بالجنيه"><i>ج</i></span></div>';
             return '<li class="co-' + t.status + (busy ? ' co-busy' : '') + '">' +
                 '<div class="co-trow"><span class="co-dt"></span>' +
                 '<span class="co-tx">' + esc(t.title) + '</span>' +
                 '<button type="button" class="co-run" data-run="' + esc(t.id) + '"' + (busy ? ' disabled' : '') + '>' +
                 (busy ? 'بيشتغل…' : 'شغّل') + '</button>' +
                 '<button type="button" class="co-tag" data-id="' + esc(t.id) + '" title="دوس لتغيير الحالة">' +
-                esc(LABEL[t.status] || t.status) + '</button></div>' + note + '</li>';
+                esc(LABEL[t.status] || t.status) + '</button></div>' + outc + note + '</li>';
         }).join('');
 
         panel.innerHTML =
             '<div class="co-ph">' +
                 '<div class="co-pava">' + esc(me.name.charAt(0)) + '</div>' +
-                '<div class="co-pn"><h3>' + esc(me.name) + '</h3><p>' + esc(me.role) + '</p></div>' +
+                '<div class="co-pn"><h3>' + esc(me.name) + '</h3><p>' + esc(me.role) + ' · فريق ' + esc(TEAMS[me.team || 'sales'].name) + '</p></div>' +
                 '<span class="co-chip co-' + b.cls + '">' + esc(b.label) + '</span>' +
                 '<button type="button" class="co-x" aria-label="اقفل">✕</button>' +
             '</div>' +
@@ -844,6 +987,15 @@ window.ROOM_POINTS = {"sales": {"bubble": [21.511, 32.681], "desk": [17.74, 46.6
         });
         Array.prototype.forEach.call(panel.querySelectorAll('.co-run'), function (btn) {
             btn.addEventListener('click', function () { runTask(btn.getAttribute('data-run')); });
+        });
+        Array.prototype.forEach.call(panel.querySelectorAll('.co-oc'), function (btn) {
+            btn.addEventListener('click', function () { setOutcome(btn.getAttribute('data-id'), btn.getAttribute('data-oc')); });
+        });
+        Array.prototype.forEach.call(panel.querySelectorAll('.co-cost'), function (inp) {
+            inp.addEventListener('change', function () { setCost(inp.getAttribute('data-cost'), inp.value); });
+            inp.addEventListener('keydown', function (ev) {
+                if (ev.key === 'Enter') { ev.preventDefault(); inp.blur(); }
+            });
         });
         var own = panel.querySelector('#ownin');
         own.addEventListener('input', function () { ownDraft = own.value; });
